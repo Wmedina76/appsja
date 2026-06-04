@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppSJA - Sistema de Justificaciones ULEAM</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        
+        /* Animaciones personalizadas */
+        @keyframes slideInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-slideInUp { animation: slideInUp 0.3s ease-out; }
+        .animate-fadeIn { animation: fadeIn 0.2s ease-out; }
+        
+        /* Gradientes personalizados */
+        .gradient-brand { background: linear-gradient(135deg, #b30000 0%, #e74c3c 100%); }
+        
+        /* Scroll personalizado */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(14, 22, 42, 0.92)),
+              url('fondo.jpg') no-repeat center center fixed;
+  background-size:cover;
+  min-height:100vh;
+  color:#1f2937;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.55));
+  z-index:-1;
+}
+
+.header{
+  min-height:72px;
+  background: linear-gradient(90deg, #b30000 0%, #8d0000 100%);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 24px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.18);
+  position:sticky;
+  top:0;
+  z-index:50;
+  flex-wrap:wrap;
+}
+
+.header > div:first-child {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  flex:1;
+}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:none;
+  color:white;
+  font-size:1.5em;
+  cursor:pointer;
+  padding:0;
+  margin:0;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.header .brand {
+  font-weight:700;
+  letter-spacing:0.02em;
+  text-transform:uppercase;
+}
+
+.header .header-user {
+  background: rgba(255,255,255,0.12);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.header .logout-button {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.main{
+  padding:20px;
+  max-width:1000px;
+  margin:auto;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  margin-top:15px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  overflow-x:auto;
+}
+
+.summary-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.dashboard-heading {
+  display:grid;
+  gap:14px;
+  margin-bottom:20px;
+  padding-bottom:16px;
+  border-bottom:1px solid rgba(229,231,235,0.8);
+}
+
+.dashboard-heading h1 {
+  margin:0;
+  font-size:2rem;
+  color:#111827;
+  line-height:1.15;
+}
+
+.dashboard-heading p {
+  margin:0;
+  color:#4b5563;
+  max-width:720px;
+  font-size:1rem;
+  line-height:1.7;
+}
+
+.dashboard-summary {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+
+.dashboard-summary .summary-card {
+  min-height:120px;
+  padding:18px;
+}
+
+.summary-card {
+  background:rgba(255,255,255,0.95);
+  border:1px solid rgba(229,231,235,0.9);
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 16px 40px rgba(15,23,42,0.08);
+  min-height:110px;
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow:0 20px 50px rgba(15,23,42,0.12);
+}
+
+.summary-card h4 {
+  margin:0 0 10px;
+  color:#6b7280;
+  font-size:0.9rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+}
+
+.summary-card p {
+  margin:0;
+  color:#111827;
+  font-size:1.1rem;
+  line-height:1.6;
+}
+
+.summary-card h4 {
+  margin:0 0 8px;
+  font-size:0.82rem;
+  text-transform:uppercase;
+  color:#6b7280;
+  letter-spacing:0.05em;
+}
+
+.summary-card p {
+  margin:0;
+  color:#111827;
+  font-size:1rem;
+  line-height:1.5;
+}
+
+.summary-card h4 {
+  margin:0 0 10px;
+  color:#555;
+  font-size:0.9em;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+}
+
+.summary-card p {
+  margin:0;
+  font-size:1.8em;
+  font-weight:700;
+  color:#1f2937;
+}
+
+.summary-card small {
+  color:#6b7280;
+}
+
+.summary-badge {
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:0.8em;
+  margin-top:10px;
+}
+
+.summary-badge.pendiente { background:#fff4e5; color:#9a5800; }
+.summary-badge.aprobado { background:#dcfce7; color:#166534; }
+.summary-badge.rechazado { background:#fee2e2; color:#9f1239; }
+.summary-badge.total { background:#e0f2fe; color:#0369a1; }
+
+button{
+  padding:14px 18px;
+  margin-top:8px;
+  margin-right:5px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+  transition:all 0.25s ease;
+  font-size:0.95em;
+  letter-spacing:0.01em;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+.btn-primary{
+  background: linear-gradient(135deg,#b30000,#ff3d3d);
+  color:white;
+  box-shadow:0 14px 28px rgba(179,0,0,0.18);
+}
+
+.btn-secondary{
+  background:#3f4754;
+  color:white;
+  box-shadow:0 14px 28px rgba(63,71,84,0.18);
+}
+
+.btn-primary:hover{
+  background: linear-gradient(135deg,#d71c1c,#ff6161);
+}
+
+.btn-secondary:hover{
+  background:#525b69;
+}
+.btn-success{background:#27ae60;color:white;}
+.btn-danger{background:#e74c3c;color:white;}
+.btn-small{padding:6px 10px;font-size:0.9em;margin:2px;}
+
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  margin-bottom:8px;
+  border-radius:6px;
+  border:1px solid #ddd;
+  font-family:'Poppins';
+  font-size:1em;
+  box-sizing:border-box;
+  transition:border-color 0.3s;
+}
+
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:#b30000;
+  box-shadow:0 0 5px rgba(179,0,0,0.3);
+}
+
+.form-group{
+  margin-bottom:15px;
+}
+
+.form-group label{
+  display:block;
+  font-weight:600;
+  margin-bottom:5px;
+  color:#333;
+}
+
+.auth{
+  width:min(100%,420px);
+  max-width:420px;
+  margin:50px auto 28px;
+  background:rgba(255,255,255,0.96);
+  padding:32px 28px;
+  border-radius:28px;
+  box-shadow:0 36px 72px rgba(15,23,42,0.18);
+  border:1px solid rgba(255,255,255,0.92);
+  position:relative;
+  overflow:hidden;
+}
+
+.auth::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background: radial-gradient(circle at top left, rgba(255,255,255,0.72), transparent 32%), radial-gradient(circle at bottom right, rgba(179,0,0,0.12), transparent 30%);
+  pointer-events:none;
+}
+
+.auth h3{
+  text-align:center;
+  color:#b30000;
+  margin-top:0;
+  margin-bottom:10px;
+  font-size:2rem;
+  letter-spacing:0.02em;
+}
+
+.auth h3 span{
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+}
+
+.auth .subtitle{
+  text-align:center;
+  color:#475569;
+  font-size:0.98rem;
+  margin-bottom:28px;
+  line-height:1.75;
+}
+
+.auth .form-actions{
+  display:grid;
+  gap:12px;
+  margin-top:16px;
+}
+
+.auth .form-actions button{
+  width:100%;
+}
+
+.info-box{
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  padding:12px 14px;
+  margin-bottom:18px;
+  color:#334155;
+  font-size:0.92rem;
+  line-height:1.5;
+}
+
+.quick-fill{
+  display:inline-block;
+  margin-top:10px;
+  background: #1e293b;
+  color:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:999px;
+  cursor:pointer;
+  font-size:0.85rem;
+  transition:background 0.2s ease;
+}
+
+.quick-fill:hover{
+  background:#0f172a;
+}
+
+.hidden{display:none !important;}
+
+.banner-warning{
+  max-width:960px;
+  margin:20px auto;
+  padding:14px 18px;
+  border-radius:10px;
+  background:#fff4e5;
+  color:#663c00;
+  border:1px solid #ffdd95;
+  font-size:0.95em;
+  box-shadow:0 2px 12px rgba(0,0,0,0.08);
+  text-align:center;
+}
+
+.banner-warning a{
+  color:#b30000;
+  font-weight:700;
+  text-decoration:none;
+}
+
+.banner-warning a:hover{
+  text-decoration:underline;
+}
+
+#notificaciones{
+  background:white;
+  border-radius:6px;
+  max-height:250px;
+  overflow-y:auto;
+  min-width:300px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.notificacion-item{
+  padding:10px;
+  border-bottom:1px solid #eee;
+  font-size:0.9em;
+  word-wrap:break-word;
+}
+
+.notificacion-item:last-child{
+  border-bottom:none;
+}
+
+.notificacion-no-visto{
+  background:#fff3cd;
+  font-weight:600;
+}
+
+.estado-pendiente{color:#ff9800;}
+.estado-aprobado{color:#27ae60;}
+.estado-rechazado{color:#e74c3c;}
+
+.mensaje-error{
+  background:#fee;
+  color:#c33;
+  padding:10px;
+  border-radius:6px;
+  margin:10px 0;
+  display:none;
+}
+
+.mensaje-exito{
+  background:#efe;
+  color:#3c3;
+  padding:10px;
+  border-radius:6px;
+  margin:10px 0;
+  display:none;
+}
+
+h2{
+  color:#b30000;
+  border-bottom:2px solid #b30000;
+  padding-bottom:10px;
+}
+
+#estudianteView > h2,
+#docenteView > h2,
+#adminView > h2 {
+  color: #ffffff;
+  border-color: rgba(255,255,255,0.5);
+}
+
+/* Media queries para responsividad */
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 15px;
+    height: 60px;
+  }
+  
+  .menu-toggle {
+    display:block;
+  }
+  
+  .header > div:first-child {
+    flex:1;
+    font-size:0.95em;
+  }
+
+  .header-right {
+    gap: 10px;
+    font-size:0.9em;
+  }
+  
+  .header-right span {
+    display:none;
+  }
+  
+  .main {
+    padding: 10px;
+  }
+  
+  .card {
+    padding: 15px;
+    margin-top:10px;
+  }
+  
+  .auth {
+    margin: 36px auto;
+    padding: 22px 18px;
+    max-width: 90%;
+    width: min(100%, 420px);
+  }
+  
+  .auth .form-actions {
+    justify-items: center;
+  }
+  
+  #resumenEstudiante, #resumenDocente, #resumenAdmin {
+    flex-direction: column;
+    gap: 10px;
+    font-size:0.9em;
+  }
+  
+  button {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom:8px;
+    padding:8px 12px;
+  }
+  
+  input, select, textarea {
+    font-size:0.95em;
+    padding:8px;
+  }
+  
+  .form-group label {
+    font-size:0.9em;
+  }
+  
+  #notificaciones {
+    display:none;
+    position:absolute;
+    top:60px;
+    right:0;
+    z-index:1000;
+    max-height:300px;
+  }
+  
+  #notificaciones.show {
+    display:block;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+    gap:10px;
+  }
+  
+  .header > div:first-child {
+    width:100%;
+    font-size:0.85em;
+  }
+  
+  .header-right {
+    width:100%;
+    justify-content:space-between;
+    gap:5px;
+  }
+  
+  .menu-toggle {
+    font-size:1.3em;
+  }
+  
+  h2 {
+    font-size: 1.3em;
+    margin:10px 0;
+  }
+  
+  h3 {
+    font-size: 1.1em;
+  }
+  
+  .form-group label {
+    font-size: 0.85em;
+  }
+  
+  input, select, textarea {
+    font-size: 0.85em;
+    padding:6px;
+  }
+  
+  button {
+    padding:6px 10px;
+    font-size:0.9em;
+    margin-bottom:6px;
+  }
+  
+  .btn-small {
+    padding:4px 8px;
+    font-size:0.8em;
+  }
+  
+  .auth {
+    width: min(100%, 420px);
+    max-width: 92%;
+    margin: 18px auto;
+    padding: 18px 16px;
+  }
+  
+  #userInfo {
+    font-size:0.8em;
+  }
+  
+  .card {
+    padding:12px;
+  }
+}
+
+@media (max-width: 320px) {
+  h2 {
+    font-size:1.2em;
+  }
+  
+  h3 {
+    font-size:1em;
+  }
+  
+  button {
+    padding:5px 8px;
+    font-size:0.8em;
+  }
+}
+
+
+/* Mejoras responsivas agregadas */
+*{
+  box-sizing:border-box;
+}
+
+img{
+  max-width:100%;
+  height:auto;
+}
+
+table{
+  width:100%;
+  display:block;
+  overflow-x:auto;
+}
+
+/* Grid responsivo para cards */
+.card-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap:15px;
+  margin-top:15px;
+}
+
+.card-grid .card {
+  margin-top:0;
+}
+
+/* Botones responsivos */
+.btn-group {
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+}
+
+.btn-group button {
+  flex:1;
+  min-width:80px;
+}
+
+/* Estados con mejor visualización */
+.estado-badge {
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:4px;
+  font-size:0.85em;
+  font-weight:600;
+}
+
+.estado-pendiente {
+  background:#fff3cd;
+  color:#856404;
+}
+
+.estado-aprobado {
+  background:#d4edda;
+  color:#155724;
+}
+
+.estado-rechazado {
+  background:#f8d7da;
+  color:#721c24;
+}
+
+.estado-visto {
+  background:#d1ecf1;
+  color:#0c5460;
+}
+
+/* Tablas responsivas mejoradas */
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display:block;
+  }
+  
+  thead tr {
+    position:absolute;
+    top:-9999px;
+    left:-9999px;
+  }
+  
+  tr {
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:4px;
+  }
+  
+  td {
+    position:relative;
+    padding-left:50%;
+    border:none;
+  }
+  
+  td:before {
+    content: attr(data-label);
+    position:absolute;
+    left:6px;
+    font-weight:bold;
+  }
+}
+
+.header{
+  flex-wrap:wrap;
+}
+
+.header-right{
+  flex-wrap:wrap;
+}
+
+@media (max-width:768px){
+  body{
+    background-attachment:scroll;
+  }
+
+  .main{
+    width:100%;
+    padding:12px;
+  }
+
+  .card{
+    width:100%;
+    margin-top:12px;
+  }
+
+  #notificaciones{
+    min-width:100%;
+  }
+
+  button{
+    width:100%;
+    display:block;
+    margin:8px 0;
+  }
+}
+
+@media (max-width:480px){
+  .auth{
+    width:92%;
+    margin:20px auto;
+    padding:18px;
+  }
+
+  .header div{
+    text-align:center;
+    width:100%;
+  }
+
+  h2,h3{
+    font-size:1.2rem;
+  }
+}
+
+/* Reglas de mejora responsive adicionales */
+html {
+  scroll-behavior: smooth;
+}
+
+.auth,
+.card,
+.banner-warning,
+.main,
+#notificaciones {
+  width: 100%;
+  max-width: 100%;
+}
+
+.auth {
+  max-width: 520px;
+}
+
+.card {
+  max-width: 100%;
+}
+
+#notificaciones {
+  max-width: 100%;
+}
+
+.btn-group {
+  width: 100%;
+  justify-content: stretch;
+}
+
+.btn-group button {
+  flex: 1 1 120px;
+}
+
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+
+<!-- HEADER -->
+<div class="header hidden" id="header">
+  <div>
+    <button class="menu-toggle" id="menuToggle" onclick="toggleNotificaciones()">🔔</button>
+    <span class="brand">ULEAM - Justificaciones</span>
+  </div>
+  <div class="header-right">
+    <span id="userInfo" class="header-user"></span>
+    <div id="notificaciones"></div>
+    <button class="btn-secondary logout-button" onclick="logout()">Salir</button>
+  </div>
+</div>
+
+<div class="banner-warning hidden" id="serverWarning">
+  <strong>Atención:</strong> no abras la app con Live Preview.
+  Usa el servidor web local (por ejemplo http://localhost/) para que la API PHP funcione.
+</div>
+
+<!-- LOGIN -->
+<div class="auth" id="loginView">
+  <h3><span>🔐</span>Iniciar Sesión</h3>
+  <p class="subtitle">Ingresa con tu cuenta ULEAM para gestionar justificaciones, subir archivos y revisar el estado de tus solicitudes.</p>
+  <div class="mensaje-error" id="errorLogin"></div>
+  
+  <div class="form-group">
+    <label>Correo</label>
+    <input type="email" id="correoLogin" placeholder="tu@email.com" autocomplete="email">
+  </div>
+  
+  <div class="form-group">
+    <label>Contraseña</label>
+    <input type="password" id="claveLogin" placeholder="••••••" autocomplete="current-password">
+  </div>
+  
+  <div class="form-actions">
+    <button class="btn-primary" onclick="login()">Entrar</button>
+    <button class="btn-secondary" onclick="mostrarRegistro()">Crear Cuenta</button>
+  </div>
+</div>
+
+<!-- REGISTRO -->
+<div class="auth hidden" id="registroView">
+  <h3><span>📝</span>Crear Cuenta</h3>
+  <div class="mensaje-error" id="errorRegistro"></div>
+  
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+    <div class="form-group" style="margin-bottom:0;">
+      <label>Rol *</label>
+      <select id="rolReg" onchange="mostrarCarreraReg()">
+        <option value="">Seleccione un rol</option>
+        <option value="estudiante">Estudiante</option>
+        <option value="docente">Docente</option>
+        <option value="administrativo">Administrativo</option>
+      </select>
+    </div>
+
+    <div class="form-group hidden" id="grupoCarreraReg" style="margin-bottom:0;">
+      <label>Carrera *</label>
+      <select id="carreraReg"></select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Nombre completo *</label>
+    <input type="text" id="nombreReg" placeholder="Ej: Juan Pérez" autocomplete="name">
+  </div>
+
+  <div class="form-group">
+    <label>Correo *</label>
+    <input type="email" id="correoReg" placeholder="tu@email.com" autocomplete="email">
+  </div>
+  
+  <div class="form-group">
+    <label>Contraseña (mínimo 6 caracteres) *</label>
+    <input type="password" id="claveReg" placeholder="••••••" autocomplete="new-password">
+  </div>
+
+  <div class="form-actions">
+    <button class="btn-primary" onclick="registrar()">Registrar</button>
+    <button class="btn-secondary" onclick="mostrarLogin()">Volver</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="main hidden" id="dashboard">
+  <div class="card">
+    <div class="dashboard-heading">
+      <div>
+        <h1 id="dashboardWelcome">Bienvenido al panel</h1>
+        <p id="dashboardDescription">Selecciona tu sección para ver tus solicitudes, tareas y estado actual.</p>
+      </div>
+    </div>
+    <div class="summary-grid dashboard-summary">
+      <div class="summary-card">
+        <h4>Rol activo</h4>
+        <p id="summaryRole" style="font-size:1.4rem; margin:8px 0 0; color:#b30000;">-</p>
+      </div>
+      <div class="summary-card">
+        <h4>Resumen rápido</h4>
+        <p id="summarySolicitudes" style="margin:8px 0 0; color:#374151;">Revisa tus solicitudes abajo.</p>
+      </div>
+      <div class="summary-card">
+        <h4>Acción recomendada</h4>
+        <p id="summaryAction" style="margin:8px 0 0; color:#374151;">Accede a tu panel específico.</p>
+      </div>
+    </div>
+  </div>
+
+<!-- ESTUDIANTE -->
+<div id="estudianteView" class="hidden">
+  <h2>📚 Panel del Estudiante</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Nueva Solicitud de Justificación</h3>
+    <div class="mensaje-error" id="errorEstudiante"></div>
+    
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Cédula *</label>
+        <input id="cedula" placeholder="Ej: 0123456789" type="text">
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Carrera *</label>
+        <select id="carreraEst">
+          <option value="">Seleccione carrera</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Asignatura *</label>
+        <input id="asignaturaEst" placeholder="Ej: Motores, Electricidad" type="text">
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Docente *</label>
+        <input id="docenteEst" placeholder="Ej: docente@uleam.edu.ec" type="text">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Motivo *</label>
+      <textarea id="motivo" placeholder="Explique el motivo (mínimo 10 caracteres)" rows="4"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Archivo PDF *</label>
+      <input type="file" id="archivo" accept=".pdf">
+      <small style="color:#666;">Máximo 5MB</small>
+    </div>
+
+    <button class="btn-primary" onclick="enviarSolicitud()" style="width:100%;">📤 Enviar Solicitud</button>
+  </div>
+
+  <h3>Mis Solicitudes</h3>
+  <div class="card">
+    <div id="resumenEstudiante" style="display:flex;gap:20px;flex-wrap:wrap;font-weight:600;"></div>
+    <div class="form-group" style="margin-top:10px;">
+      <label>Filtrar solicitudes</label>
+      <select id="filtroSolicitudesEst" onchange="renderHistorial()">
+        <option value="todas">Todas</option>
+        <option value="pendiente">Pendientes</option>
+        <option value="aprobado">Aprobadas</option>
+        <option value="rechazado">Rechazadas</option>
+      </select>
+    </div>
+  </div>
+  <div id="listaEstudiante"></div>
+</div>
+
+<!-- DOCENTE -->
+<div id="docenteView" class="hidden">
+  <h2>👨‍🏫 Panel del Docente</h2>
+  <div class="card">
+    <div id="resumenDocente" style="display:flex;gap:20px;flex-wrap:wrap;font-weight:600;"></div>
+    <div class="form-group" style="margin-top:10px;">
+      <label>Filtrar solicitudes</label>
+      <select id="filtroSolicitudesDoc" onchange="renderDocente()">
+        <option value="todas">Todas</option>
+        <option value="pendiente">Pendientes</option>
+        <option value="aprobado">Aprobadas</option>
+        <option value="rechazado">Rechazadas</option>
+      </select>
+    </div>
+  </div>
+  <div id="listaDocente"></div>
+</div>
+
+<!-- ADMIN -->
+<div id="adminView" class="hidden">
+  <h2>⚙️ Panel Administrativo</h2>
+  <div class="card">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+      <button class="btn-primary btn-small" onclick="window.open('qr-estudiante.html','_blank')">QR Estudiantes</button>
+    </div>
+    <div id="resumenAdmin" style="display:flex;gap:20px;flex-wrap:wrap;font-weight:600;"></div>
+    <div class="form-group" style="margin-top:10px;">
+      <label>Filtrar solicitudes</label>
+      <select id="filtroSolicitudesAdmin" onchange="renderAdmin()">
+        <option value="todas">Todas</option>
+        <option value="pendiente">Pendientes</option>
+        <option value="aprobado">Aprobadas</option>
+        <option value="rechazado">Rechazadas</option>
+      </select>
+    </div>
+  </div>
+  <div id="listaAdmin"></div>
+</div>
+
+</div>
+
+<script>
+
+let usuarioActual = null;
+let historialData = [];
+let docenteData = [];
+let adminData = [];
+
+// ================== INICIALIZACIÓN ==================
+
+window.addEventListener('load', () => {
+  checkServerHost();
+  cargarCarrerasReg();
+  cargarCarrerasEst();
+
+  const warning = document.getElementById("serverWarning");
+  const token = getQueryParam('token');
+  const modo = getQueryParam('modo');
+  const rol = getQueryParam('rol');
+
+  // Si el usuario abrió con un QR/link para registrar, mostramos el formulario
+  if (modo === 'registro') {
+    mostrarRegistro();
+    if (rol === 'estudiante') {
+      document.getElementById('rolReg').value = 'estudiante';
+      mostrarCarreraReg();
+    }
+    return;
+  }
+
+  // Si el usuario abrió con un QR/link, intentamos redirigir por rol
+  if (token) {
+    manejarRedireccionPorQR(token);
+    return;
+  }
+
+  if (warning && warning.classList.contains("hidden")) {
+    verificarSesion();
+  }
+});
+
+
+function checkServerHost(){
+  const warning = document.getElementById("serverWarning");
+  const hostname = window.location.hostname;
+  const port = window.location.port;
+  const isLivePreview = port === "3002" || (hostname === "127.0.0.1" && port !== "" && port !== "80");
+  if(isLivePreview){
+    const targetUrl = window.location.protocol + "//localhost" + window.location.pathname.replace(/\/[^\/]*$/, '/');
+    warning.classList.remove("hidden");
+    warning.innerHTML = `<strong>Atención:</strong> esta vista no puede comunicarse con el backend PHP. Usa <a href="${targetUrl}">${targetUrl}</a> o abre la app directamente desde tu servidor XAMPP.`;
+    return;
+  }
+  warning.classList.add("hidden");
+}
+
+function toggleNotificaciones() {
+  const notificaciones = document.getElementById("notificaciones");
+  notificaciones.classList.toggle("show");
+}
+
+function verificarSesion(){
+  fetch("api/session.php")
+  .then(r=>r.json())
+  .then(data=>{
+    if(data.status === "OK"){
+      usuarioActual = data.user;
+      mostrarDashboard(data.user);
+    }
+  })
+  .catch(e=>console.log("No hay sesión", e));
+}
+
+function mostrarDashboard(user){
+  loginView.classList.add("hidden");
+  registroView.classList.add("hidden");
+  header.classList.remove("hidden");
+  dashboard.classList.remove("hidden");
+  
+  const nombreMostrado = user.nombre ? user.nombre : user.correo;
+  userInfo.innerText = `Bienvenido, ${nombreMostrado} (${user.rol})`;
+  actualizarDashboardTop(user);
+  
+  if(user.rol === "estudiante"){
+    estudianteView.classList.remove("hidden");
+    docenteView.classList.add("hidden");
+    adminView.classList.add("hidden");
+    setTimeout(cargarHistorial, 500);
+  }else if(user.rol === "docente"){
+    estudianteView.classList.add("hidden");
+    docenteView.classList.remove("hidden");
+    adminView.classList.add("hidden");
+    setTimeout(cargarDocente, 500);
+  }else if(user.rol === "administrativo"){
+    estudianteView.classList.add("hidden");
+    docenteView.classList.add("hidden");
+    adminView.classList.remove("hidden");
+    setTimeout(cargarAdmin, 500);
+  }
+}
+
+function actualizarDashboardTop(user){
+  const nombreMostrado = user.nombre ? user.nombre : user.correo;
+  document.getElementById('dashboardWelcome').innerText = `Hola ${nombreMostrado}, bienvenido al panel`;
+  const descriptions = {
+    estudiante: 'Envía tu solicitud de justificación y revisa el estado de tus últimas solicitudes.',
+    docente: 'Revisa las solicitudes que debes validar y gestiona tus pendientes.',
+    administrativo: 'Administra solicitudes y supervisa el estado del sistema.'
+  };
+  const actions = {
+    estudiante: 'Crear nueva solicitud',
+    docente: 'Ver solicitudes para revisar',
+    administrativo: 'Gestionar panel administrativo'
+  };
+  const roles = {
+    estudiante: 'Estudiante',
+    docente: 'Docente',
+    administrativo: 'Administrativo'
+  };
+  document.getElementById('dashboardDescription').innerText = descriptions[user.rol] || 'Selecciona tu sección para comenzar.';
+  document.getElementById('summaryRole').innerText = roles[user.rol] || 'Usuario';
+  document.getElementById('summarySolicitudes').innerText = 'Revisa los filtros y el contenido de tu panel.';
+  document.getElementById('summaryAction').innerText = actions[user.rol] || 'Acceder al dashboard';
+}
+
+// ================== NAVEGACIÓN ==================
+
+function mostrarRegistro(){
+  loginView.classList.add("hidden");
+  registroView.classList.remove("hidden");
+  document.getElementById("errorRegistro").style.display="none";
+  document.getElementById("errorLogin").style.display="none";
+}
+
+function mostrarLogin(){
+  registroView.classList.add("hidden");
+  loginView.classList.remove("hidden");
+  document.getElementById("errorRegistro").style.display="none";
+  document.getElementById("errorLogin").style.display="none";
+}
+
+function mostrarCarreraReg(){
+  const rol = document.getElementById("rolReg").value;
+  const grupoCarrera = document.getElementById("grupoCarreraReg");
+  
+  if(rol === "estudiante"){
+    grupoCarrera.classList.remove("hidden");
+  }else{
+    grupoCarrera.classList.add("hidden");
+  }
+}
+
+// ================== CARRERAS Y ASIGNATURAS ==================
+
+function cargarCarrerasReg(){
+  fetch("api/carreras.php")
+  .then(r=>r.json())
+  .then(data=>{
+    const select = document.getElementById("carreraReg");
+    select.innerHTML = '<option value="">Seleccione carrera</option>';
+    data.forEach(c=>{
+      select.innerHTML += `<option value="${c.id}">${c.nombre}</option>`;
+    });
+  });
+}
+
+function cargarCarrerasEst(){
+  fetch("api/carreras.php")
+  .then(r=>r.json())
+  .then(data=>{
+    const select = document.getElementById("carreraEst");
+    select.innerHTML = '<option value="">Seleccione carrera</option>';
+    data.forEach(c=>{
+      select.innerHTML += `<option value="${c.id}">${c.nombre}</option>`;
+    });
+  });
+}
+
+// ================== LOGIN Y REGISTRO ==================
+
+async function parseJsonResponse(response){
+  const text = await response.text();
+  let data = null;
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch (e) {
+    throw new Error("El servidor no devolviÃ³ JSON vÃ¡lido. Revise PHP/MySQL o abra la app desde http://localhost/...");
+  }
+
+  if(!response.ok){
+    throw new Error(getErrorMsg(data.error || data.message || "ERROR_SERVIDOR"));
+  }
+
+  return data;
+}
+
+function login(){
+  const correo = document.getElementById("correoLogin").value.trim();
+  const clave = document.getElementById("claveLogin").value;
+  const errorDiv = document.getElementById("errorLogin");
+  const tokenPendiente = window.localStorage.getItem('qr_token_pendiente');
+
+  
+  if(!correo || !clave){
+    mostrarError(errorDiv, "Ingrese correo y contraseña");
+    return;
+  }
+  
+  fetch("api/login.php",{
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:`correo=${encodeURIComponent(correo)}&clave=${encodeURIComponent(clave)}`
+  })
+  .then(parseJsonResponse)
+  .then(data => {
+    if(data.status !== "OK"){
+      mostrarError(errorDiv, getErrorMsg(data.error || 'ERROR_LOGIN'));
+      return;
+    }
+
+    mostrarDashboard(data.user);
+    // Si venías desde un QR guardado, intenta redirigir con el rol del token
+    if (tokenPendiente) {
+      // Limpieza opcional: se mantiene hasta validar
+      irAVistaPorRolToken(tokenPendiente);
+    }
+  })
+  .catch(e=>{
+    mostrarError(errorDiv, e.message || "Error al conectar con el servidor");
+    console.error('Login error:', e);
+  });
+}
+
+function registrar(){
+
+  const nombre = document.getElementById("nombreReg").value.trim();
+  const correo = document.getElementById("correoReg").value.trim();
+  const clave = document.getElementById("claveReg").value;
+  const rol = document.getElementById("rolReg").value;
+  const carrera = document.getElementById("carreraReg").value || "";
+  const errorDiv = document.getElementById("errorRegistro");
+  
+  if(!nombre || !correo || !clave || !rol){
+    mostrarError(errorDiv, "Complete todos los campos");
+    return;
+  }
+  
+  if(rol === "estudiante" && !carrera){
+    mostrarError(errorDiv, "Seleccione una carrera");
+    return;
+  }
+  
+  let body = `nombre=${encodeURIComponent(nombre)}&correo=${encodeURIComponent(correo)}&clave=${encodeURIComponent(clave)}&rol=${encodeURIComponent(rol)}`;
+  if(carrera) body += `&carrera=${encodeURIComponent(carrera)}`;
+  
+  fetch("api/registro.php",{
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:body
+  })
+  .then(parseJsonResponse)
+  .then(res=>{
+    if(res.status === "OK"){
+      alert("✓ Registro exitoso. Inicie sesión");
+      mostrarLogin();
+      document.getElementById("correoLogin").value = correo;
+    }else{
+      mostrarError(errorDiv, getErrorMsg(res.error || 'ERROR_DB'));
+    }
+  })
+  .catch(e=>{
+    mostrarError(errorDiv, e.message || "Error al conectar con el servidor");
+    console.error('Registro error:', e);
+  });
+}
+
+// ================== ESTUDIANTE ==================
+
+function enviarSolicitud(){
+  const cedula = document.getElementById("cedula").value.trim();
+  const carrera = document.getElementById("carreraEst").value;
+  const asignatura = document.getElementById("asignaturaEst").value.trim();
+  const docente = document.getElementById("docenteEst").value.trim();
+  const motivo = document.getElementById("motivo").value.trim();
+  const archivo = document.getElementById("archivo").files[0];
+  const errorDiv = document.getElementById("errorEstudiante");
+  
+  if(!cedula || !carrera || !asignatura || !docente || !motivo || !archivo){
+    mostrarError(errorDiv, "Complete todos los campos");
+    return;
+  }
+  
+  if(asignatura.length < 3){
+    mostrarError(errorDiv, "Ingrese un nombre de asignatura válido");
+    return;
+  }
+  
+  if(docente.length < 3){
+    mostrarError(errorDiv, "Ingrese nombre o email del docente");
+    return;
+  }
+  
+  if(motivo.length < 10){
+    mostrarError(errorDiv, "El motivo debe tener al menos 10 caracteres");
+    return;
+  }
+  
+  if(archivo.type !== 'application/pdf'){
+    mostrarError(errorDiv, "Solo se aceptan archivos PDF");
+    return;
+  }
+  
+  if(archivo.size > 5 * 1024 * 1024){
+    mostrarError(errorDiv, "El archivo no debe superar 5MB");
+    return;
+  }
+  
+  const formData = new FormData();
+  formData.append("cedula", cedula);
+  formData.append("carrera", carrera);
+  formData.append("asignatura", asignatura);
+  formData.append("docente", docente);
+  formData.append("motivo", motivo);
+  formData.append("archivo", archivo);
+  
+  fetch("api/subir_solicitud.php",{
+    method:"POST",
+    body:formData
+  })
+  .then(r => r.json())
+  .then(res=>{
+    if(res.status === "OK"){
+      alert("✓ Solicitud enviada exitosamente");
+      document.getElementById("cedula").value = "";
+      document.getElementById("asignaturaEst").value = "";
+      document.getElementById("docenteEst").value = "";
+      document.getElementById("motivo").value = "";
+      document.getElementById("archivo").value = "";
+      cargarHistorial();
+      errorDiv.style.display = "none";
+    }else{
+      mostrarError(errorDiv, getErrorMsg(res.error || 'ERROR_DB'));
+    }
+  })
+  .catch(e=>{
+    mostrarError(errorDiv, "Error al conectar con el servidor");
+    console.error('Solicitud error:', e);
+  });
+}
+
+function renderResumen(containerId, counts, total){
+  const pendiente = counts.pendiente || 0;
+  const aprobado = counts.aprobado || 0;
+  const rechazado = counts.rechazado || 0;
+  const totalSolicitudes = typeof total === 'number' ? total : pendiente + aprobado + rechazado;
+  const porcentaje = value => totalSolicitudes === 0 ? 0 : Math.round((value * 100) / totalSolicitudes);
+
+  document.getElementById(containerId).innerHTML = `
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h4>Total</h4>
+        <p>${totalSolicitudes}</p>
+        <small>${totalSolicitudes === 0 ? 'Sin solicitudes aún' : porcentaje(totalSolicitudes) + '% del total'}</small>
+      </div>
+      <div class="summary-card">
+        <h4>Pendientes</h4>
+        <p>${pendiente}</p>
+        <span class="summary-badge pendiente">${porcentaje(pendiente)}%</span>
+      </div>
+      <div class="summary-card">
+        <h4>Aprobadas</h4>
+        <p>${aprobado}</p>
+        <span class="summary-badge aprobado">${porcentaje(aprobado)}%</span>
+      </div>
+      <div class="summary-card">
+        <h4>Rechazadas</h4>
+        <p>${rechazado}</p>
+        <span class="summary-badge rechazado">${porcentaje(rechazado)}%</span>
+      </div>
+    </div>`;
+}
+
+function contarEstados(data){
+  return data.reduce((acc, s) => {
+    acc[s.estado_admin] = (acc[s.estado_admin] || 0) + 1;
+    return acc;
+  }, {pendiente:0, aprobado:0, rechazado:0});
+}
+
+function renderHistorial(){
+  const filtro = document.getElementById("filtroSolicitudesEst").value;
+  const lista = document.getElementById("listaEstudiante");
+  lista.innerHTML = "";
+  const counts = contarEstados(historialData);
+  renderResumen("resumenEstudiante", counts);
+
+  const filtrado = historialData.filter(s => filtro === "todas" || s.estado_admin === filtro);
+
+  if(filtrado.length === 0){
+    lista.innerHTML = "<p>No hay solicitudes</p>";
+    return;
+  }
+
+  filtrado.forEach(s => {
+    const estadoClass = "estado-" + s.estado_admin;
+    const estadoDocente = s.estado_docente || 'pendiente';
+    const estadoDocenteClass = "estado-" + estadoDocente;
+    lista.innerHTML += `
+      <div class="card">
+        <div style="margin-bottom:10px;">
+          <b style="font-size:1.1em;">${s.asignatura}</b>
+          <br><small style="color:#666;">Carrera: ${s.carrera}</small>
+        </div>
+        <div style="margin-bottom:8px;">
+          <small><b>Docente:</b> ${s.docente}</small>
+        </div>
+        <div style="margin-bottom:8px;">
+          <small><b>Docente:</b> <span class="${estadoDocenteClass}"><b>${estadoDocente.toUpperCase()}</b></span></small>
+          <br><small><b>Admin:</b> <span class="${estadoClass}"><b>${s.estado_admin.toUpperCase()}</b></span></small>
+        </div>
+        <div style="margin-bottom:10px;">
+          <small><b>Fecha:</b> ${new Date(s.fecha_creacion).toLocaleDateString('es-ES')}</small>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn-primary btn-small" onclick="verPDF('${s.archivo}')">📄 PDF</button>
+        </div>
+      </div>`;
+  });
+}
+
+function cargarHistorial(){
+  fetch("api/historial.php")
+  .then(r=>r.json())
+  .then(data=>{
+    historialData = data;
+    renderHistorial();
+  });
+}
+
+// ================== DOCENTE ==================
+
+function renderDocente(){
+  const filtro = document.getElementById("filtroSolicitudesDoc").value;
+  const lista = document.getElementById("listaDocente");
+  lista.innerHTML = "";
+  const counts = contarEstados(docenteData);
+  renderResumen("resumenDocente", counts);
+
+  const filtrado = docenteData.filter(s => filtro === "todas" || s.estado_admin === filtro);
+
+  if(filtrado.length === 0){
+    lista.innerHTML = "<p>No hay solicitudes para revisar</p>";
+    return;
+  }
+
+  filtrado.forEach(s => {
+    const estadoAdminClass = "estado-" + s.estado_admin;
+    const estadoDocente = s.estado_docente || 'pendiente';
+    const estadoDocenteClass = "estado-" + estadoDocente;
+    lista.innerHTML += `
+      <div class="card">
+        <div style="margin-bottom:10px;">
+          <b style="font-size:1.1em;">${s.asignatura}</b>
+          <br><small style="color:#666;">Carrera: ${s.carrera}</small>
+        </div>
+        <div style="margin-bottom:8px;">
+          <small><b>Estudiante:</b> ${s.estudiante} (${s.cedula})</small>
+        </div>
+        <div style="margin-bottom:8px;">
+          <small><b>Motivo:</b> ${s.motivo.substring(0,80)}${s.motivo.length > 80 ? '...' : ''}</small>
+        </div>
+        <div style="margin-bottom:8px;">
+          <small><b>Estado:</b> <span class="${estadoDocenteClass}">${estadoDocente.toUpperCase()}</span></small>
+          <br><small><b>Admin:</b> <span class="${estadoAdminClass}">${s.estado_admin.toUpperCase()}</span></small>
+        </div>
+        <div style="margin-bottom:10px;">
+          <small><b>Fecha:</b> ${new Date(s.fecha_creacion).toLocaleDateString('es-ES')}</small>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn-primary btn-small" onclick="verPDF('${s.archivo}')">📄 PDF</button>
+          <button class="btn-secondary btn-small" onclick="marcarVisto(${s.id})" ${estadoDocente==='visto' ? 'disabled' : ''}>${estadoDocente==='visto' ? '✓ Visto' : 'Visto'}</button>
+        </div>
+      </div>`;
+  });
+}
+
+function cargarDocente(){
+  fetch("api/obtener_docente.php")
+  .then(r=>r.json())
+  .then(data=>{
+    docenteData = data;
+    renderDocente();
+  });
+}
+
+// ================== ADMIN ==================
+
+function renderAdmin(){
+  const filtro = document.getElementById("filtroSolicitudesAdmin").value;
+  const lista = document.getElementById("listaAdmin");
+  lista.innerHTML = "";
+  const counts = contarEstados(adminData);
+  renderResumen("resumenAdmin", counts);
+
+  const filtrado = adminData.filter(s => filtro === "todas" || s.estado_admin === filtro);
+
+  if(filtrado.length === 0){
+    lista.innerHTML = "<p>No hay solicitudes</p>";
+    return;
+  }
+
+  filtrado.forEach(s => {
+    const estadoClass = "estado-" + s.estado_admin;
+    const estadoDocente = s.estado_docente || 'pendiente';
+    const estadoDocenteClass = "estado-" + estadoDocente;
+    lista.innerHTML += `
+      <div class="card">
+        <div style="margin-bottom:10px;">
+          <b style="font-size:1.1em;">${s.asignatura}</b>
+          <br><small style="color:#666;">Carrera: ${s.carrera}</small>
+        </div>
+        <div style="margin-bottom:8px;">
+          <small><b>Docente:</b> ${s.docente}</small>
+        </div>
+        <div style="margin-bottom:8px;">
+          <small><b>Docente:</b> <span class="${estadoDocenteClass}"><b>${estadoDocente.toUpperCase()}</b></span></small>
+          <br><small><b>Admin:</b> <span class="${estadoClass}"><b>${s.estado_admin.toUpperCase()}</b></span></small>
+        </div>
+        <div style="margin-bottom:10px;">
+          <small><b>Fecha:</b> ${new Date(s.fecha_creacion).toLocaleDateString('es-ES')}</small>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn-primary btn-small" onclick="verPDF('${s.archivo}')">📄 PDF</button>
+          <button class="btn-success btn-small" onclick="cambiarEstado(${s.id},'aprobado')">✓</button>
+          <button class="btn-danger btn-small" onclick="cambiarEstado(${s.id},'rechazado')">✗</button>
+        </div>
+      </div>`;
+  });
+}
+
+function cargarAdmin(){
+  fetch("api/obtener_admin.php")
+  .then(r=>r.json())
+  .then(data=>{
+    adminData = data;
+    renderAdmin();
+  });
+}
+
+function cambiarEstado(id, estado){
+  fetch("api/actualizar_estado.php",{
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:`id=${id}&estado=${estado}`
+  })
+  .then(r=>r.text())
+  .then(res=>{
+    if(res === "OK"){
+      cargarAdmin();
+    }else{
+      alert("Error al actualizar: " + res);
+    }
+  });
+}
+
+function marcarVisto(id){
+  fetch("api/marcar_visto.php",{
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:`id=${id}`
+  })
+  .then(r=>r.text())
+  .then(res=>{
+    if(res === "OK"){
+      cargarDocente();
+    }else{
+      alert("Error al marcar como visto: " + res);
+    }
+  });
+}
+
+// ================== UTILS ==================
+
+function verPDF(nombre){
+  window.open("api/ver_pdf.php?file=" + encodeURIComponent(nombre), "_blank");
+}
+
+function logout(){
+  fetch("api/logout.php")
+  .then(()=>{
+    usuarioActual = null;
+    document.getElementById("correoLogin").value = "";
+    document.getElementById("claveLogin").value = "";
+    loginView.classList.remove("hidden");
+    header.classList.add("hidden");
+    dashboard.classList.add("hidden");
+    registroView.classList.add("hidden");
+  });
+}
+
+function getQueryParam(name){
+  const params = new URLSearchParams(window.location.search);
+  return params.get(name);
+}
+
+function manejarRedireccionPorQR(token){
+  // Primero verificamos sesión
+  fetch("api/session.php")
+    .then(r => r.json())
+    .then(data => {
+      if(data.status === "OK" && data.user){
+        // Si está logueado, redirigimos a la vista según el rol del token (Fase 1)
+        irAVistaPorRolToken(token);
+      }else{
+        // Guardamos token para usarlo luego de login
+        window.localStorage.setItem('qr_token_pendiente', token);
+        mostrarLogin();
+      }
+    })
+    .catch(() => {
+      window.localStorage.setItem('qr_token_pendiente', token);
+      mostrarLogin();
+    });
+}
+
+function irAVistaPorRolToken(token){
+  fetch("api/qr_redirect.php?token=" + encodeURIComponent(token))
+    .then(r => r.json())
+    .then(res => {
+      if(res.status !== 'OK'){
+        mostrarError(document.getElementById('errorLogin'), 'QR inválido o expirado');
+        return;
+      }
+
+      const rolEsperado = res.rol;
+      if(usuarioActual && usuarioActual.rol === rolEsperado){
+        // Ya estamos logueados con el rol correcto
+        mostrarDashboard(usuarioActual);
+      }else{
+        // Si el usuario logueado no coincide, mostramos login para reintentar
+        window.localStorage.setItem('qr_token_pendiente', token);
+        mostrarLogin();
+        header.classList.add('hidden');
+        dashboard.classList.add('hidden');
+      }
+    })
+    .catch(()=>{
+      mostrarError(document.getElementById('errorLogin'), 'No se pudo validar el QR');
+    });
+}
+
+
+function mostrarError(div, mensaje){
+  div.textContent = "❌ " + mensaje;
+  div.style.display = "block";
+  setTimeout(()=>div.style.display="none", 5000);
+}
+
+function rellenarDemo(){
+  document.getElementById('correoLogin').value = 'admin@uleam.edu.ec';
+  document.getElementById('claveLogin').value = '123456';
+}
+
+function toggleTheme(){
+  document.body.classList.toggle('uleam-theme');
+}
+
+function getErrorMsg(code){
+  const msgs = {
+    "DATOS_INCOMPLETOS": "Complete todos los campos",
+    "USUARIO_NO_EXISTE": "El correo no está registrado",
+    "CREDENCIALES_INCORRECTAS": "Correo o contraseña incorrectos",
+    "ERROR_LOGIN": "Correo o contraseña incorrectos",
+    "EMAIL_INVALIDO": "El email no es válido",
+    "CORREO_INVALIDO": "El correo debe ser institucional (@live.uleam.edu.ec)",
+    "CLAVE_MUY_CORTA": "La contraseña debe tener al menos 6 caracteres",
+    "ROL_INVALIDO": "Rol inválido",
+    "CARRERA_REQUERIDA": "Seleccione una carrera",
+    "CLAVE_MUY_CORTA": "La contraseña debe tener al menos 6 caracteres",
+    "NOMBRE_INVALIDO": "Ingrese un nombre válido",
+    "EMAIL_EXISTE": "Este email ya está registrado",
+    "NO_FILE": "No se detectó ningún archivo válido",
+    "MOTIVO_MUY_CORTO": "El motivo debe tener al menos 10 caracteres",
+    "ASIGNATURA_INVALIDA": "Ingrese un nombre de asignatura válido",
+    "DOCENTE_INVALIDO": "Ingrese nombre o email del docente",
+    "ERROR_UPLOAD": "No se pudo guardar el archivo",
+    "ERROR_DB": "Error en la base de datos",
+    "DB_CONNECTION": "No se pudo conectar a la base de datos. Revise MySQL en XAMPP",
+    "ERROR_SERVIDOR": "Error del servidor. Revise PHP/MySQL en XAMPP",
+    "NO_SESSION": "Sesión no encontrada",
+    "NO_PERMISSION": "No tiene permiso para esta acción",
+    "ESTADO_INVALIDO": "Estado inválido",
+    "ARCHIVO_NO_PDF": "Solo se aceptan archivos PDF",
+    "ARCHIVO_MUY_GRANDE": "El archivo es demasiado grande",
+    "DATOS_INVALIDOS": "Los datos ingresados son inválidos"
+  };
+  return msgs[code] || code;
+}
+
+</script>
+
+</body>
+</html>

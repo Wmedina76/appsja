@@ -1,0 +1,124 @@
+🚀 INSTRUCCIONES RÁPIDAS DE INSTALACIÓN
+
+═══════════════════════════════════════════════════════════════
+
+PASO 1: VERIFICAR LA INSTALACIÓN
+─────────────────────────────────
+Abra: http://localhost/appsja/check.php
+
+Esto verificará que:
+✓ PHP está correctamente configurado
+✓ MySQL está activo
+✓ Todas las carpetas y archivos existen
+
+═══════════════════════════════════════════════════════════════
+
+PASO 2: INICIALIZAR LA BASE DE DATOS
+──────────────────────────────────────
+Abra: http://localhost/appsja/init.php
+
+Esto creará:
+✓ Todas las tablas de la BD
+✓ Datos de prueba (3 usuarios)
+✓ Asociaciones de docentes-asignaturas
+
+═══════════════════════════════════════════════════════════════
+
+PASO 3: INGRESAR A LA APLICACIÓN
+─────────────────────────────────
+Abra: http://localhost/appsja/
+
+Puede usar estas credenciales de prueba:
+
+👤 ADMINISTRADOR
+   Email: admin@uleam.edu.ec
+   Clave: 123456
+
+👨‍🏫 DOCENTE 1
+   Email: docente1@uleam.edu.ec
+   Clave: 123456
+
+👨‍🏫 DOCENTE 2
+   Email: docente2@uleam.edu.ec
+   Clave: 123456
+
+📚 ESTUDIANTE (crear nuevo)
+   - Clic en "Crear Cuenta"
+   - Rol: Estudiante
+   - Seleccionar carrera
+   - Email y contraseña
+
+═══════════════════════════════════════════════════════════════
+
+FLUJO DE LA APLICACIÓN
+═════════════════════════════════════════════════════════════
+
+🎓 ESTUDIANTE:
+1. Inicia sesión
+2. Clic en "Nueva Solicitud de Justificación"
+3. Selecciona: Carrera → Asignatura → Docente
+4. Ingresa cédula, motivo y PDF
+5. Envía solicitud
+6. Ve el estado en "Mis Solicitudes"
+
+👨‍🏫 DOCENTE:
+1. Inicia sesión
+2. Ve todas las solicitudes de sus asignaturas
+3. Puede ver los PDFs adjuntos
+(Sistema preparado para acción futura)
+
+⚙️ ADMINISTRATIVO:
+1. Inicia sesión
+2. Ve TODAS las solicitudes del sistema
+3. Puede: Aprobar o Rechazar cada solicitud
+4. Ve estado actualizado en tiempo real
+
+═══════════════════════════════════════════════════════════════
+
+PROBLEMAS COMUNES
+═════════════════════════════════════════════════════════════
+
+❌ "No se puede conectar a MySQL"
+→ Asegúrese que XAMPP está ejecutándose
+→ Vaya a: http://localhost/xampp/ para verificar
+
+❌ "La base de datos no existe"
+→ Ejecute nuevamente: http://localhost/appsja/init.php
+
+❌ "Error al subir PDF"
+→ Verifi que el archivo sea PDF
+→ Verifique que sea menor a 5MB
+→ Que la carpeta "uploads" tenga permisos (755)
+
+❌ "Login incorrecto"
+→ Use las credenciales exactas
+→ Verifique mayúsculas/minúsculas
+
+═══════════════════════════════════════════════════════════════
+
+CAMBIOS REALIZADOS A SU CÓDIGO
+═════════════════════════════════════════════════════════════
+
+✅ Base de datos corregida y normalizada
+✅ Todos los PHP con seguridad mejorada
+✅ Validación de entrada en todos los formularios
+✅ Protección contra SQL Injection
+✅ Protección contra Path Traversal
+✅ Nuevos endpoints para cargas dinámicas
+✅ Interfaz HTML completamente rediseñada
+✅ Sistema de errores mejorado
+✅ Validación de sesión en todos lados
+✅ Scripts de inicialización automática
+✅ Comprobación de sistema
+
+═════════════════════════════════════════════════════════════
+
+📞 PARA MÁS INFORMACIÓN
+═════════════════════════════════════════════════════════════
+
+Consulte estos archivos:
+- README.md - Documentación completa
+- CONFIGURACION.md - Configuración avanzada
+- check.php - Verificación del sistema
+
+═════════════════════════════════════════════════════════════

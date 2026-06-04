@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Estudiante - ULEAM Justificaciones</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .sheet {
+      width: min(760px, 100%);
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 3px solid #b30000;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      color: #b30000;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: #4b5563;
+      font-size: 1rem;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .qr-box {
+      border: 2px solid #111827;
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      min-height: 320px;
+    }
+
+    .qr-box img {
+      width: 280px;
+      height: 280px;
+      display: block;
+    }
+
+    .instructions h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: #111827;
+    }
+
+    ol {
+      margin: 0;
+      padding-left: 22px;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    .link-box {
+      margin-top: 18px;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #f9fafb;
+      overflow-wrap: anywhere;
+      font-size: 0.92rem;
+      color: #374151;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    button,
+    a.button {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .primary {
+      background: #b30000;
+      color: #fff;
+    }
+
+    .secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .note {
+      margin-top: 16px;
+      color: #6b7280;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 12px;
+      }
+
+      .sheet {
+        padding: 18px;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .qr-box img {
+        width: min(280px, 100%);
+        height: auto;
+        aspect-ratio: 1;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .sheet {
+        box-shadow: none;
+        border: 0;
+        width: 100%;
+        padding: 18mm;
+      }
+
+      .actions,
+      .note {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <section class="header">
+      <img class="logo" src="logo.png" alt="ULEAM">
+      <div>
+        <h1>Registro de Estudiantes</h1>
+        <p class="subtitle">Sistema de Justificaciones Académicas</p>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="qr-box">
+        <img id="qrImage" alt="QR para registro de estudiantes">
+      </div>
+
+      <div class="instructions">
+        <h2>Escanea para ingresar</h2>
+        <ol>
+          <li>Abre la cámara del celular y escanea el código.</li>
+          <li>Regístrate con tu correo institucional de estudiante.</li>
+          <li>Inicia sesión y envía tu solicitud de justificación.</li>
+        </ol>
+
+        <div class="link-box" id="targetLink"></div>
+
+        <div class="actions">
+          <button class="primary" type="button" onclick="window.print()">Imprimir QR</button>
+          <a class="button secondary" id="openLink" href="index.html?modo=registro&rol=estudiante">Probar enlace</a>
+        </div>
+
+        <p class="note">Para celulares en la misma red, abre esta página usando la IP del equipo servidor en lugar de localhost.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const appUrl = new URL('index.html', window.location.href);
+    appUrl.searchParams.set('modo', 'registro');
+    appUrl.searchParams.set('rol', 'estudiante');
+
+    const target = appUrl.toString();
+    const qrApi = 'https://api.qrserver.com/v1/create-qr-code/?size=560x560&margin=16&data=';
+
+    document.getElementById('qrImage').src = qrApi + encodeURIComponent(target);
+    document.getElementById('targetLink').textContent = target;
+    document.getElementById('openLink').href = target;
+  </script>
+</body>
+</html>
